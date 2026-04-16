@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I.E. Divino Niño · Caucasia, Antioquia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --azul:#1a3a6b;
+  --azul-oscuro:#0d2040;
+  --azul-medio:#1e4d8c;
+  --dorado:#c8a028;
+  --dorado-claro:#e8c040;
+  --dorado-suave:#f5e8b0;
+  --verde:#1e6b3a;
+  --blanco:#ffffff;
+  --gris-suave:#f4f2ec;
+  --gris-borde:#e0dbd0;
+  --texto:#1a1a1a;
+  --texto-gris:#5a5a5a;
+  --sombra:0 4px 24px rgba(26,58,107,0.12);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Source Sans 3',sans-serif;background:#f0ede6;color:var(--texto);min-height:100vh;}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--azul-oscuro);
+  padding:6px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:#a8b8cc;
+  border-bottom:1px solid rgba(200,160,40,0.3);
+}
+.topbar a{color:var(--dorado-claro);text-decoration:none;}
+.topbar a:hover{text-decoration:underline;}
+#reloj{color:var(--dorado-claro);font-weight:600;letter-spacing:.3px;}
+
+/* ── HEADER ── */
+header{
+  background:var(--azul-oscuro);
+  position:sticky;top:0;z-index:100;
+  border-bottom:3px solid var(--dorado);
+  box-shadow:0 2px 20px rgba(0,0,0,0.3);
+}
+.header-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;gap:18px;
+  padding:14px 24px;
+}
+.logo-wrap{
+  width:64px;height:64px;border-radius:50%;
+  background:white;border:2px solid var(--dorado);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;overflow:hidden;
+}
+.logo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.logo-svg-text{font-size:8px;fill:var(--azul);font-weight:700;font-family:'Source Sans 3',sans-serif;}
+.header-txt{flex:1;}
+.header-txt h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(16px,2.5vw,22px);
+  color:white;font-weight:700;line-height:1.1;
+}
+.header-txt p{color:var(--dorado-claro);font-size:12px;margin-top:3px;}
+.escudo-lema{display:flex;gap:8px;margin-top:6px;}
+.escudo-lema span{
+  background:var(--dorado);color:var(--azul-oscuro);
+  font-size:10px;font-weight:700;padding:2px 10px;
+  border-radius:20px;letter-spacing:.8px;text-transform:uppercase;
+}
+.header-contact{text-align:right;font-size:12px;color:#8899bb;line-height:1.8;}
+.header-contact a{color:var(--dorado-claro);text-decoration:none;}
+
+/* ── NAV ── */
+nav{
+  background:var(--azul);
+  border-bottom:2px solid var(--dorado);
+}
+.nav-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;overflow-x:auto;
+}
+nav button{
+  background:none;border:none;
+  color:#b8c8e0;
+  padding:13px 18px;
+  font-size:13px;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+  border-bottom:3px solid transparent;
+  font-family:'Source Sans 3',sans-serif;
+  transition:all .2s;letter-spacing:.2px;
+}
+nav button:hover{color:white;background:rgba(255,255,255,0.08);}
+nav button.active{color:var(--dorado-claro);border-bottom-color:var(--dorado);background:rgba(200,160,40,0.08);}
+
+/* ── LAYOUT ── */
+.page{max-width:1100px;margin:0 auto;padding:0 20px 60px;}
+
+.seccion{display:none;animation:fadeIn .35s ease;}
+.seccion.activa{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── HERO ── */
+.hero{
+  background:var(--azul);
+  margin:0 -20px 30px;
+  padding:50px 40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(200,160,40,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(200,160,40,0.06) 0%, transparent 60%);
+}
+.hero::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,transparent,var(--dorado),transparent);
+}
+.hero h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,4vw,34px);
+  color:white;font-weight:900;
+  line-height:1.2;position:relative;
+  text-shadow:0 2px 10px rgba(0,0,0,0.3);
+}
+.hero h2 em{color:var(--dorado-claro);font-style:normal;}
+.hero p{
+  color:#b8cce0;font-size:16px;line-height:1.8;
+  max-width:680px;margin:16px auto 0;position:relative;
+}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px;position:relative;}
+.hero-tag{
+  background:rgba(200,160,40,0.15);
+  border:1px solid rgba(200,160,40,0.4);
+  color:var(--dorado-claro);
+  font-size:12px;font-weight:700;
+  padding:6px 16px;border-radius:20px;letter-spacing:.5px;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:40px;
+  margin-top:30px;position:relative;
+  flex-wrap:wrap;
+}
+.stat{text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--dorado-claro);}
+.stat-label{font-size:12px;color:#8899bb;margin-top:2px;}
+
+/* ── NOVEDAD ── */
+.novedad{
+  background:linear-gradient(135deg,#fff8e1,#fffdf5);
+  border:1px solid var(--dorado);
+  border-left:4px solid var(--dorado);
+  border-radius:10px;padding:14px 18px;
+  margin-bottom:16px;font-size:14px;color:#4a3800;
+}
+.novedad strong{color:var(--azul);}
+
+/* ── CARDS GRID ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px;}
+.card{
+  background:white;border:1px solid var(--gris-borde);
+  border-radius:12px;padding:22px 18px;text-align:center;
+  box-shadow:var(--sombra);transition:transform .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(26,58,107,0.18);}
+.card-icon{font-size:34px;margin-bottom:10px;}
+.card h3{font-size:15px;font-weight:700;color:var(--azul);margin-bottom:6px;}
+.card p{font-size:13px;color:var(--texto-gris);line-height:1.5;}
+
+/* ── SECCIÓN TÍTULOS ── */
+.sec-titulo{
+  font-family:'Playfair Display',serif;
+  font-size:24px;font-weight:700;color:var(--azul);
+  margin:28px 0 4px;
+  padding-bottom:10px;
+  border-bottom:2px solid var(--dorado);
+  display:flex;align-items:center;gap:10px;
+}
+.sec-sub{font-size:13px;color:var(--texto-gris);margin-bottom:20px;}
+
+/* ── INFOBOX ── */
+.infobox{
+  background:white;border:1px solid var(--gris-borde);
+  border-radius:12px;padding:22px 24px;
+  margin-bottom:16px;box-shadow:var(--sombra);
+}
+.infobox h3{
+  font-size:15px;font-weight:700;color:var(--azul);
+  border-left:4px solid var(--dorado);
+  padding-left:12px;margin-bottom:14px;
+  font-family:'Playfair Display',serif;
+}
+.infobox p,.infobox li{font-size:14px;color:var(--texto-gris);line-height:1.9;}
+.infobox ul{padding-left:20px;}
+.infobox li{margin-bottom:4px;}
+.infobox strong{color:var(--texto);}
+
+/* ── NORMATIVA ── */
+.norma{
+  background:white;border:1px solid var(--gris-borde);
+  border-radius:12px;padding:16px 20px;
+  margin-bottom:10px;
+  display:flex;gap:16px;align-items:flex-start;
+  box-shadow:0 2px 10px rgba(26,58,107,0.06);
+  transition:box-shadow .2s;
+}
+.norma:hover{box-shadow:0 4px 20px rgba(26,58,107,0.14);}
+.norma-badge{
+  background:var(--azul);color:white;
+  font-size:10px;font-weight:700;
+  padding:5px 10px;border-radius:8px;
+  white-space:nowrap;flex-shrink:0;margin-top:2px;
+  line-height:1.4;text-align:center;
+}
+.norma h4{font-size:14px;font-weight:700;color:var(--azul);margin-bottom:4px;}
+.norma p{font-size:13px;color:var(--texto-gris);line-height:1.6;}
+
+/* ── GALERÍA ── */
+.galeria-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:12px;margin-top:16px;
+}
+.foto-item{
+  background:#e8ecf0;border-radius:10px;
+  overflow:hidden;aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+  border:2px dashed #c0c8d8;
+  flex-direction:column;gap:6px;
+  color:#8899aa;font-size:13px;cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.foto-item:hover{border-color:var(--dorado);background:#f0ece0;}
+.foto-item span{font-size:28px;}
+
+/* ── NOTICIAS ── */
+.noticias-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px;}
+.noticia{
+  background:white;border:1px solid var(--gris-borde);
+  border-radius:12px;overflow:hidden;
+  box-shadow:var(--sombra);
+  transition:transform .2s;
+}
+.noticia:hover{transform:translateY(-2px);}
+.noticia-img{
+  height:130px;background:linear-gradient(135deg,var(--azul),var(--azul-medio));
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;
+}
+.noticia-body{padding:14px 16px;}
+.noticia-fecha{font-size:11px;color:var(--dorado);font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.noticia h4{font-size:15px;font-weight:700;color:var(--azul);margin:4px 0 8px;line-height:1.3;}
+.noticia p{font-size:13px;color:var(--texto-gris);line-height:1.5;}
+
+/* ── CALENDARIO ── */
+.cal-mes{font-family:'Playfair Display',serif;font-size:20px;color:var(--azul);font-weight:700;margin:20px 0 12px;}
+.cal-eventos{display:flex;flex-direction:column;gap:8px;}
+.cal-evento{
+  background:white;border:1px solid var(--gris-borde);
+  border-radius:10px;padding:12px 16px;
+  display:flex;gap:16px;align-items:center;
+  box-shadow:0 2px 8px rgba(26,58,107,0.06);
+}
+.cal-fecha{
+  background:var(--azul);color:white;
+  border-radius:8px;padding:8px 12px;
+  text-align:center;flex-shrink:0;min-width:56px;
+}
+.cal-fecha .dia{font-size:20px;font-weight:900;font-family:'Playfair Display',serif;line-height:1;}
+.cal-fecha .mes-abr{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:2px;color:var(--dorado-claro);}
+.cal-info strong{display:block;font-size:14px;color:var(--azul);margin-bottom:2px;}
+.cal-info span{font-size:13px;color:var(--texto-gris);}
+.cal-tipo{
+  margin-left:auto;font-size:11px;font-weight:700;
+  padding:3px 10px;border-radius:20px;white-space:nowrap;
+}
+.cal-tipo.academico{background:#e8f0f8;color:var(--azul);}
+.cal-tipo.cultural{background:#fef4d8;color:#7a5800;}
+.cal-tipo.vacaciones{background:#e8f5e0;color:#1a6b2d;}
+.cal-tipo.reunion{background:#f0e8f8;color:#6b1a8c;}
+
+/* ── CONTACTO ── */
+.contacto-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px;}
+.contacto-card{
+  background:white;border:1px solid var(--gris-borde);
+  border-radius:12px;padding:18px;
+  display:flex;gap:14px;align-items:flex-start;
+  box-shadow:var(--sombra);
+}
+.c-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--azul);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.contacto-card strong{display:block;font-size:11px;color:var(--texto-gris);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.contacto-card span,.contacto-card a{font-size:14px;color:var(--azul);font-weight:600;text-decoration:none;}
+.contacto-card a:hover{text-decoration:underline;}
+
+/* ── PQRS ── */
+.form-pqrs{background:white;border:1px solid var(--gris-borde);border-radius:12px;padding:24px;box-shadow:var(--sombra);}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:13px;font-weight:700;color:var(--azul);margin-bottom:6px;}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:10px 14px;
+  border:1.5px solid var(--gris-borde);border-radius:8px;
+  font-family:'Source Sans 3',sans-serif;font-size:14px;
+  color:var(--texto);background:white;
+  transition:border-color .2s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--azul);}
+.form-group textarea{min-height:100px;resize:vertical;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.btn-enviar{
+  background:var(--azul);color:white;
+  border:none;border-radius:8px;
+  padding:12px 28px;font-size:14px;font-weight:700;
+  font-family:'Source Sans 3',sans-serif;cursor:pointer;
+  transition:background .2s,transform .1s;
+  display:flex;align-items:center;gap:8px;
+}
+.btn-enviar:hover{background:var(--azul-medio);}
+.btn-enviar:active{transform:scale(.98);}
+.mapa-box{
+  background:#e8ecee;border:1px solid var(--gris-borde);
+  border-radius:10px;height:200px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;color:#667788;font-size:14px;margin-top:16px;
+}
+.mapa-box a{color:var(--azul);font-weight:700;text-decoration:none;}
+
+/* ── NIVEL TAGS ── */
+.nivel-tag{
+  display:inline-block;
+  background:var(--gris-suave);border:1px solid var(--gris-borde);
+  color:var(--azul);font-size:12px;font-weight:700;
+  padding:5px 14px;border-radius:20px;margin:3px;
+}
+
+/* ── PADRES ── */
+.directivo-card{
+  background:white;border:1px solid var(--gris-borde);
+  border-radius:12px;padding:16px 20px;
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:10px;box-shadow:0 2px 8px rgba(26,58,107,0.06);
+}
+.avatar{
+  width:50px;height:50px;border-radius:50%;
+  background:var(--azul);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--dorado-claro);font-size:18px;font-weight:900;
+  font-family:'Playfair Display',serif;flex-shrink:0;
+}
+.directivo-info strong{display:block;font-size:15px;font-weight:700;color:var(--azul);}
+.directivo-info span{font-size:13px;color:var(--texto-gris);}
+.cargo-badge{
+  margin-left:auto;background:var(--dorado-suave);
+  border:1px solid var(--dorado);color:#7a5800;
+  font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;
+  white-space:nowrap;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--azul-oscuro);
+  border-top:3px solid var(--dorado);
+  padding:30px 20px 20px;
+  margin-top:40px;
+}
+.footer-inner{max-width:1100px;margin:0 auto;text-align:center;}
+.footer-lema{font-family:'Playfair Display',serif;font-size:18px;color:var(--dorado-claro);margin-bottom:12px;}
+.footer-datos{color:#8899bb;font-size:13px;line-height:2;}
+.footer-datos a{color:var(--dorado-claro);text-decoration:none;}
+.footer-copy{
+  margin-top:16px;padding-top:14px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  font-size:11px;color:#556677;
+}
+.footer-copy strong{color:var(--dorado);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .header-inner{gap:12px;}
+  .header-contact{display:none;}
+  .hero{padding:32px 20px;}
+  .hero-stats{gap:20px;}
+  .form-row{grid-template-columns:1fr;}
+  .sec-titulo{font-size:20px;}
+  .topbar .topbar-izq{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span class="topbar-izq">📍 Caucasia, Antioquia · Institución Oficial · Código DANE: <strong>105154001880</strong></span>
+  <span id="reloj">Cargando...</span>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <!-- Reemplazar src con escudo real cuando esté disponible -->
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" width="64" height="64">
+        <circle cx="32" cy="32" r="30" fill="#0d2040"/>
+        <circle cx="32" cy="32" r="28" fill="none" stroke="#c8a028" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="32" y="20" text-anchor="middle" font-size="6.5" fill="#c8a028" font-weight="bold" font-family="serif">I.E. DIVINO</text>
+        <text x="32" y="30" text-anchor="middle" font-size="14" fill="white" font-weight="bold" font-family="serif">✝</text>
+        <text x="32" y="42" text-anchor="middle" font-size="7" fill="#c8a028" font-weight="bold" font-family="serif">NIÑO</text>
+        <text x="32" y="52" text-anchor="middle" font-size="5.5" fill="#8899bb" font-family="serif">CAUCASIA</text>
+      </svg>
+    </div>
+    <div class="header-txt">
+      <h1>Institución Educativa Divino Niño</h1>
+      <p>Caucasia · Antioquia · Colombia · Educación Pública Oficial</p>
+      <div class="escudo-lema">
+        <span>Fe</span><span>Esperanza</span><span>Amor</span>
+      </div>
+    </div>
+    <div class="header-contact">
+      <div>📞 (4) 838 0237</div>
+      <div>✉️ <a href="mailto:iedivino.28@gmail.com">iedivino.28@gmail.com</a></div>
+      <div>📘 <a href="https://www.facebook.com/iedncaucasia" target="_blank">@iedncaucasia</a></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <button class="active" onclick="ir('inicio',this)">🏠 Inicio</button>
+    <button onclick="ir('nosotros',this)">📖 Nosotros</button>
+    <button onclick="ir('academico',this)">🎓 Académico</button>
+    <button onclick="ir('galeria',this)">📸 Galería</button>
+    <button onclick="ir('noticias',this)">📰 Noticias</button>
+    <button onclick="ir('calendario',this)">📅 Calendario</button>
+    <button onclick="ir('normativa',this)">⚖️ Normatividad</button>
+    <button onclick="ir('padres',this)">👨‍👩‍👧 Padres de Familia</button>
+    <button onclick="ir('contacto',this)">📞 Contacto</button>
+  </div>
+</nav>
+
+<!-- CONTENIDO -->
+<div class="page">
+
+  <!-- ══ INICIO ══ -->
+  <div id="inicio" class="seccion activa">
+    <div class="hero">
+      <h2>Formando el futuro de Caucasia<br>con <em>Fe, Esperanza y Amor</em></h2>
+      <p>La Institución Educativa Divino Niño brinda formación integral desde la orientación religiosa y misionera, fomentando valores esenciales enmarcados en el respeto a la vida, la diferencia, la tolerancia, la perseverancia y la paz.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Respeto a la vida</span>
+        <span class="hero-tag">Tolerancia</span>
+        <span class="hero-tag">Perseverancia</span>
+        <span class="hero-tag">Paz</span>
+        <span class="hero-tag">Inclusión</span>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">+35</div><div class="stat-label">Años de historia</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">Niveles educativos</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">Jornadas activas</div></div>
+        <div class="stat"><div class="stat-num">1991</div><div class="stat-label">Año de fundación</div></div>
+      </div>
+    </div>
+
+    <div class="novedad">
+      📣 <strong>¡Bienvenidos al nuevo portal web oficial!</strong> Impulsado por la Asociación de Padres de Familia 2026. Este espacio es para toda nuestra comunidad educativa.
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="card-icon">📚</div><h3>Educación Integral</h3><p>Preescolar, Básica Primaria, Secundaria y Media Académica</p></div>
+      <div class="card"><div class="card-icon">✝️</div><h3>Orientación Religiosa</h3><p>Formación en valores cristianos y misión de vida</p></div>
+      <div class="card"><div class="card-icon">🌍</div><h3>Inclusión Social</h3><p>Puertas abiertas para todos los niños y jóvenes de Caucasia</p></div>
+      <div class="card"><div class="card-icon">🏆</div><h3>Calidad Educativa</h3><p>Comprometidos con excelentes resultados académicos y convivencia</p></div>
+    </div>
+  </div>
+
+  <!-- ══ NOSOTROS ══ -->
+  <div id="nosotros" class="seccion">
+    <p class="sec-titulo">📖 Nuestra Institución</p>
+    <p class="sec-sub">Historia, misión, visión y filosofía de la I.E. Divino Niño</p>
+
+    <div class="infobox">
+      <h3>Historia</h3>
+      <p>La institución inicia sus labores el <strong>28 de febrero de 1991</strong>, como respuesta a una necesidad sentida de educación académica y formación integral para los niños y niñas de los barrios <strong>Esperanza, La Playa, Primero de Mayo, El Castillo, El Roble</strong>, entre otros, que no tenían acceso a la educación debido a su situación de pobreza, por falta de recursos económicos, de motivación e incentivos que los llevara a buscar este medio de surgimiento para sus vidas y para la construcción de un futuro más digno.</p>
+    </div>
+
+    <div class="infobox">
+      <h3>Misión</h3>
+      <p>Orientar las líneas de acción para desarrollar y consolidar el proceso pedagógico, académico y de convivencia, con el fin de afianzar en los y las estudiantes y en la comunidad educativa un alto índice de responsabilidad, pertenencia y excelentes resultados académicos, propios de nuestra responsabilidad social con la calidad del servicio educativo.</p>
+    </div>
+
+    <div class="infobox">
+      <h3>Visión</h3>
+      <p><em>(Próximamente — en espera del texto oficial de la institución)</em></p>
+    </div>
+
+    <div class="infobox">
+      <h3>Filosofía Institucional</h3>
+      <p>La filosofía de la I.E. Divino Niño se fundamenta en la formación <strong>Humana, Religiosa, Científica, Ciudadana y Cultural</strong> del ser humano, con inclusión de su familia y de la comunidad del entorno como asociados necesarios para el desarrollo de la política pública de la educación como dinamizadora y articuladora del desarrollo social, en armonía con los principios y referentes de la institucionalidad y la legalidad, y en concordancia con los valores de la democracia y la equidad social.</p>
+    </div>
+
+    <div class="infobox">
+      <h3>Datos Institucionales</h3>
+      <ul>
+        <li><strong>Código DANE:</strong> 105154001880</li>
+        <li><strong>NIT:</strong> Pendiente de confirmación</li>
+        <li><strong>Sector:</strong> Oficial (público)</li>
+        <li><strong>Carácter:</strong> Académico</li>
+        <li><strong>Género:</strong> Mixto</li>
+        <li><strong>Zona:</strong> Urbana</li>
+        <li><strong>Calendario:</strong> A</li>
+        <li><strong>Jornadas:</strong> Mañana · Tarde · Nocturna · Fin de Semana</li>
+        <li><strong>Modelos educativos:</strong> A Crecer · Educación Tradicional · Modalidad Virtual asistida UCN</li>
+        <li><strong>Dirección:</strong> Carrera 1B con Calle 8A, Caucasia, Antioquia</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ ACADÉMICO ══ -->
+  <div id="academico" class="seccion">
+    <p class="sec-titulo">🎓 Oferta Académica</p>
+    <p class="sec-sub">Niveles, jornadas y modalidades de formación disponibles</p>
+
+    <div class="infobox">
+      <h3>Niveles Educativos</h3>
+      <div style="margin-top:8px;">
+        <span class="nivel-tag">🌱 Preescolar</span>
+        <span class="nivel-tag">📒 Básica Primaria</span>
+        <span class="nivel-tag">📗 Básica Secundaria</span>
+        <span class="nivel-tag">🎓 Media Académica</span>
+        <span class="nivel-tag">🌙 Educación Nocturna</span>
+        <span class="nivel-tag">📅 Jornada Fin de Semana</span>
+      </div>
+    </div>
+
+    <div class="infobox">
+      <h3>Modalidades de Estudio</h3>
+      <ul>
+        <li><strong>Presencial jornada mañana y tarde:</strong> Para todos los niveles de preescolar a media</li>
+        <li><strong>Jornada nocturna:</strong> Programa para adultos y personas trabajadoras</li>
+        <li><strong>Jornada fin de semana:</strong> Alternativa flexible para quienes no pueden asistir entre semana</li>
+        <li><strong>Virtual asistida UCN:</strong> Modalidad semivirtual en convenio con la Universidad Católica del Norte</li>
+        <li><strong>Modelo A Crecer:</strong> Para población en condición de vulnerabilidad o extra-edad</li>
+      </ul>
+    </div>
+
+    <div class="infobox">
+      <h3>Proyecto Educativo Institucional (PEI)</h3>
+      <p>El PEI de la I.E. Divino Niño articula la formación académica con el desarrollo de valores humanos, la ciudadanía activa, la fe cristiana y la responsabilidad social. Formamos estudiantes críticos, solidarios y comprometidos con el desarrollo de Caucasia y Colombia. <em>(Texto completo en actualización)</em></p>
+    </div>
+
+    <div class="infobox">
+      <h3>Proceso de Matrícula</h3>
+      <p>Las matrículas se realizan según el calendario establecido por la Secretaría de Educación del municipio de Caucasia. Para información actualizada sobre cupos y requisitos, comuníquese al <strong>(4) 838 0237</strong> o escriba a <strong>iedivino.28@gmail.com</strong>.</p>
+    </div>
+  </div>
+
+  <!-- ══ GALERÍA ══ -->
+  <div id="galeria" class="seccion">
+    <p class="sec-titulo">📸 Galería</p>
+    <p class="sec-sub">Momentos y espacios de nuestra comunidad educativa · <em>¡Próximamente fotos reales!</em></p>
+
+    <div class="novedad">
+      📷 <strong>Galería en construcción.</strong> Harold, acá irán las fotos del colegio, estudiantes, eventos y más. ¡Mándame las imágenes y las subimos!
+    </div>
+
+    <div class="galeria-grid">
+      <div class="foto-item"><span>🏫</span><p>Fachada del colegio</p></div>
+      <div class="foto-item"><span>📚</span><p>Biblioteca</p></div>
+      <div class="foto-item"><span>⚽</span><p>Cancha deportiva</p></div>
+      <div class="foto-item"><span>🎨</span><p>Actividades culturales</p></div>
+      <div class="foto-item"><span>🎓</span><p>Graduación</p></div>
+      <div class="foto-item"><span>🌿</span><p>Espacios verdes</p></div>
+    </div>
+  </div>
+
+  <!-- ══ NOTICIAS ══ -->
+  <div id="noticias" class="seccion">
+    <p class="sec-titulo">📰 Noticias y Eventos</p>
+    <p class="sec-sub">Mantente informado sobre todo lo que pasa en la I.E. Divino Niño</p>
+
+    <div class="novedad">
+      📣 <strong>Sección en construcción.</strong> Aquí irán las noticias, circulares y comunicados oficiales del colegio. Páginas próximas a actualizar.
+    </div>
+
+    <div class="noticias-grid">
+      <div class="noticia">
+        <div class="noticia-img">🏫</div>
+        <div class="noticia-body">
+          <div class="noticia-fecha">Abril 2026</div>
+          <h4>Lanzamiento del Portal Web Oficial</h4>
+          <p>La Asociación de Padres de Familia impulsa la primera presencia digital oficial de la institución.</p>
+        </div>
+      </div>
+      <div class="noticia">
+        <div class="noticia-img">✝️</div>
+        <div class="noticia-body">
+          <div class="noticia-fecha">Próximamente</div>
+          <h4>Noticias institucionales</h4>
+          <p>Eventos, circulares, logros académicos y más. Mándanos la información y la publicamos.</p>
+        </div>
+      </div>
+      <div class="noticia">
+        <div class="noticia-img">🎓</div>
+        <div class="noticia-body">
+          <div class="noticia-fecha">Próximamente</div>
+          <h4>Logros de nuestros estudiantes</h4>
+          <p>Resultados de pruebas Saber, olimpiadas, concursos y reconocimientos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CALENDARIO ══ -->
+  <div id="calendario" class="seccion">
+    <p class="sec-titulo">📅 Calendario Académico 2026</p>
+    <p class="sec-sub">Fechas importantes del año escolar · Calendario A · MEN Colombia</p>
+
+    <p class="cal-mes">Primer Semestre 2026</p>
+    <div class="cal-eventos">
+      <div class="cal-evento">
+        <div class="cal-fecha"><div class="dia">26</div><div class="mes-abr">Ene</div></div>
+        <div class="cal-info"><strong>Inicio de clases primer periodo</strong><span>Apertura del año escolar 2026</span></div>
+        <span class="cal-tipo academico">Académico</span>
+      </div>
+      <div class="cal-evento">
+        <div class="cal-fecha"><div class="dia">19-23</div><div class="mes-abr">Mar</div></div>
+        <div class="cal-info"><strong>Semana Santa</strong><span>Vacaciones de Semana Mayor</span></div>
+        <span class="cal-tipo vacaciones">Vacaciones</span>
+      </div>
+      <div class="cal-evento">
+        <div class="cal-fecha"><div class="dia">01</div><div class="mes-abr">May</div></div>
+        <div class="cal-info"><strong>Día del Trabajo</strong><span>Festivo nacional — no hay clases</span></div>
+        <span class="cal-tipo vacaciones">Festivo</span>
+      </div>
+      <div class="cal-evento">
+        <div class="cal-fecha"><div class="dia">Jun</div><div class="mes-abr">2026</div></div>
+        <div class="cal-info"><strong>Clausura primer semestre</strong><span>Entrega de informes académicos — fecha exacta por confirmar</span></div>
+        <span class="cal-tipo academico">Académico</span>
+      </div>
+    </div>
+
+    <p class="cal-mes" style="margin-top:28px;">Segundo Semestre 2026</p>
+    <div class="cal-eventos">
+      <div class="cal-evento">
+        <div class="cal-fecha"><div class="dia">Jul</div><div class="mes-abr">2026</div></div>
+        <div class="cal-info"><strong>Reinicio segundo semestre</strong><span>Fecha exacta por confirmar con la Secretaría de Educación</span></div>
+        <span class="cal-tipo academico">Académico</span>
+      </div>
+      <div class="cal-evento">
+        <div class="cal-fecha"><div class="dia">Oct</div><div class="mes-abr">2026</div></div>
+        <div class="cal-info"><strong>Pruebas Saber 3°, 5°, 9° y 11°</strong><span>ICFES — fechas por confirmar</span></div>
+        <span class="cal-tipo academico">Académico</span>
+      </div>
+      <div class="cal-evento">
+        <div class="cal-fecha"><div class="dia">Nov</div><div class="mes-abr">2026</div></div>
+        <div class="cal-info"><strong>Clausura y graduaciones 2026</strong><span>Cierre del año escolar</span></div>
+        <span class="cal-tipo cultural">Cultural</span>
+      </div>
+    </div>
+
+    <div class="novedad" style="margin-top:20px;">
+      📋 <strong>Nota:</strong> Este calendario está en construcción. Las fechas exactas se actualizarán cuando sean confirmadas por la dirección de la institución y la Secretaría de Educación de Caucasia.
+    </div>
+  </div>
+
+  <!-- ══ NORMATIVIDAD ══ -->
+  <div id="normativa" class="seccion">
+    <p class="sec-titulo">⚖️ Marco Normativo</p>
+    <p class="sec-sub">Legislación colombiana que rige las instituciones educativas públicas</p>
+
+    <div class="norma">
+      <div class="norma-badge">Ley 115<br>1994</div>
+      <div><h4>Ley General de Educación</h4><p>Norma fundamental del sistema educativo colombiano. Define los fines de la educación, los derechos y deberes de la comunidad educativa y el Proyecto Educativo Institucional (PEI).</p></div>
+    </div>
+    <div class="norma">
+      <div class="norma-badge">Decreto<br>1860/94</div>
+      <div><h4>Reglamentación pedagógica y organizativa</h4><p>Reglamenta la Ley 115 en aspectos pedagógicos y organizativos. Establece el Manual de Convivencia, el Gobierno Escolar y los criterios de evaluación.</p></div>
+    </div>
+    <div class="norma">
+      <div class="norma-badge">Decreto<br>1075/15</div>
+      <div><h4>Decreto Único Reglamentario del Sector Educativo</h4><p>Compila toda la normatividad del MEN en materia de educación preescolar, básica y media. Es la norma de referencia integral para colegios oficiales en Colombia.</p></div>
+    </div>
+    <div class="norma">
+      <div class="norma-badge">Ley 1620<br>2013</div>
+      <div><h4>Sistema Nacional de Convivencia Escolar</h4><p>Crea el sistema para la convivencia escolar, la formación ciudadana y el ejercicio de los derechos humanos. Regula el manejo del matoneo, conflictos y ruta de atención integral.</p></div>
+    </div>
+    <div class="norma">
+      <div class="norma-badge">Decreto<br>1290/09</div>
+      <div><h4>Evaluación del aprendizaje y promoción estudiantil</h4><p>Regula la evaluación de los aprendizajes de los estudiantes y los criterios de promoción en educación básica y media en Colombia.</p></div>
+    </div>
+    <div class="norma">
+      <div class="norma-badge">Ley 1098<br>2006</div>
+      <div><h4>Código de Infancia y Adolescencia</h4><p>Garantiza el pleno desarrollo de niños, niñas y adolescentes. Las instituciones educativas están obligadas a proteger sus derechos fundamentales en todo momento.</p></div>
+    </div>
+    <div class="norma">
+      <div class="norma-badge">Ley 715<br>2001</div>
+      <div><h4>Sistema General de Participaciones para Educación</h4><p>Define los recursos del SGP destinados a educación y las competencias de la Nación, los departamentos y municipios en la prestación del servicio educativo oficial.</p></div>
+    </div>
+    <div class="norma">
+      <div class="norma-badge">Decreto<br>1286/05</div>
+      <div><h4>Participación de padres de familia</h4><p>Establece las normas sobre la asociación y consejo de padres de familia, su constitución, funciones y relación con el gobierno escolar. (Hoy compilado en Decreto 1075/15)</p></div>
+    </div>
+  </div>
+
+  <!-- ══ PADRES DE FAMILIA ══ -->
+  <div id="padres" class="seccion">
+    <p class="sec-titulo">👨‍👩‍👧 Asociación de Padres de Familia</p>
+    <p class="sec-sub">Participación activa de las familias en la comunidad educativa · 2026</p>
+
+    <div class="novedad">
+      🏆 <strong>Consejo de Padres 2026 en acción.</strong> Este año la Asociación de Padres de Familia impulsa el portal web oficial de la institución, entre otras iniciativas para fortalecer nuestra comunidad educativa.
+    </div>
+
+    <p class="sec-titulo" style="font-size:18px;margin-top:20px;">Directivos Consejo de Padres 2026</p>
+    <div class="directivo-card">
+      <div class="avatar">H</div>
+      <div class="directivo-info">
+        <strong>Harold (Papá de Isaac)</strong>
+        <span>Padre de familia comprometido con el futuro digital del colegio</span>
+      </div>
+      <span class="cargo-badge">⭐ Presidente</span>
+    </div>
+    <div class="directivo-card">
+      <div class="avatar">?</div>
+      <div class="directivo-info">
+        <strong>Por definir</strong>
+        <span>Vicepresidente del Consejo de Padres</span>
+      </div>
+      <span class="cargo-badge">Vicepresidente</span>
+    </div>
+    <div class="directivo-card">
+      <div class="avatar">?</div>
+      <div class="directivo-info">
+        <strong>Por definir</strong>
+        <span>Secretaria del Consejo de Padres</span>
+      </div>
+      <span class="cargo-badge">Secretaria</span>
+    </div>
+    <div class="directivo-card">
+      <div class="avatar">?</div>
+      <div class="directivo-info">
+        <strong>Por definir</strong>
+        <span>Fiscal del Consejo de Padres</span>
+      </div>
+      <span class="cargo-badge">Fiscal</span>
+    </div>
+
+    <div class="infobox" style="margin-top:20px;">
+      <h3>Funciones del Consejo de Padres</h3>
+      <ul>
+        <li>Participar en el Consejo Directivo de la institución educativa</li>
+        <li>Apoyar la ejecución del Plan de Mejoramiento Institucional</li>
+        <li>Promover actividades que favorezcan la convivencia escolar y la paz</li>
+        <li>Velar por el cumplimiento del Manual de Convivencia</li>
+        <li>Gestionar proyectos en beneficio de toda la comunidad educativa</li>
+        <li>Impulsar el desarrollo de herramientas digitales como este portal web</li>
+      </ul>
+    </div>
+
+    <div class="infobox">
+      <h3>Marco Legal de la Participación de Padres</h3>
+      <ul>
+        <li><strong>Decreto 1286 de 2005:</strong> Normas sobre asociación de padres de familia en establecimientos educativos</li>
+        <li><strong>Ley 115 de 1994, Art. 6:</strong> Participación de la comunidad educativa en la gestión del colegio</li>
+        <li><strong>Decreto 1075 de 2015:</strong> Compilación de toda la normatividad educativa vigente</li>
+        <li><strong>Art. 67 Constitución Política:</strong> La educación como derecho fundamental y función social</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ CONTACTO ══ -->
+  <div id="contacto" class="seccion">
+    <p class="sec-titulo">📞 Contáctenos</p>
+    <p class="sec-sub">Estamos en Caucasia, Antioquia · Colombia · Siempre a su servicio</p>
+
+    <div class="contacto-grid">
+      <div class="contacto-card">
+        <div class="c-icon">📍</div>
+        <div><strong>Dirección</strong><span>Carrera 1B con Calle 8A<br>Caucasia, Antioquia</span></div>
+      </div>
+      <div class="contacto-card">
+        <div class="c-icon">📞</div>
+        <div><strong>Teléfonos</strong><span>(4) 838-0237<br>838-0912 · 838-0665</span></div>
+      </div>
+      <div class="contacto-card">
+        <div class="c-icon">✉️</div>
+        <div><strong>Correo electrónico</strong><a href="mailto:iedivino.28@gmail.com">iedivino.28@gmail.com</a></div>
+      </div>
+      <div class="contacto-card">
+        <div class="c-icon">📘</div>
+        <div><strong>Facebook oficial</strong><a href="https://www.facebook.com/iedncaucasia" target="_blank">@iedncaucasia</a></div>
+      </div>
+    </div>
+
+    <div class="mapa-box">
+      <span style="font-size:32px;">📌</span>
+      <span>Carrera 1B con Calle 8A · Caucasia, Antioquia</span>
+      <a href="https://maps.google.com/?q=7.983079,-75.1968054" target="_blank">📍 Ver en Google Maps →</a>
+    </div>
+
+    <p class="sec-titulo" style="font-size:18px;margin-top:28px;">📋 PQRS — Peticiones, Quejas, Reclamos y Sugerencias</p>
+    <div class="form-pqrs">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" placeholder="Su nombre y apellido" id="pqrs-nombre">
+        </div>
+        <div class="form-group">
+          <label>Teléfono / WhatsApp</label>
+          <input type="tel" placeholder="3XX XXX XXXX" id="pqrs-tel">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" placeholder="su@correo.com" id="pqrs-email">
+        </div>
+        <div class="form-group">
+          <label>Tipo de solicitud *</label>
+          <select id="pqrs-tipo">
+            <option value="">Seleccione...</option>
+            <option>Petición</option>
+            <option>Queja</option>
+            <option>Reclamo</option>
+            <option>Sugerencia</option>
+            <option>Felicitación</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Asunto *</label>
+        <input type="text" placeholder="Resuma su solicitud en una línea" id="pqrs-asunto">
+      </div>
+      <div class="form-group">
+        <label>Descripción *</label>
+        <textarea placeholder="Describa detalladamente su petición, queja, reclamo o sugerencia..." id="pqrs-desc"></textarea>
+      </div>
+      <button class="btn-enviar" onclick="enviarPQRS()">
+        📧 Enviar por WhatsApp
+      </button>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-lema">Fe · Esperanza · Amor</div>
+    <div class="footer-datos">
+      <strong style="color:white;">Institución Educativa Divino Niño</strong><br>
+      Carrera 1B con Calle 8A · Caucasia, Antioquia · Colombia<br>
+      📞 (4) 838-0237 &nbsp;|&nbsp; ✉️ <a href="mailto:iedivino.28@gmail.com">iedivino.28@gmail.com</a> &nbsp;|&nbsp; 
+      📘 <a href="https://www.facebook.com/iedncaucasia" target="_blank">Facebook</a><br>
+      Código DANE: 105154001880 · Institución Educativa Pública Oficial
+    </div>
+    <div class="footer-copy">
+      Portal web desarrollado con el apoyo de la Asociación de Padres de Familia · 2026<br>
+      Desarrollado por <strong>Vibras Positivas HM</strong> — Derechos de Autor Reservados · Colombia 2026
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── RELOJ COLOMBIA ──
+function tick(){
+  const now=new Date();
+  const f=new Intl.DateTimeFormat('es-CO',{
+    timeZone:'America/Bogota',
+    weekday:'short',day:'2-digit',month:'short',year:'numeric',
+    hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true
+  }).format(now);
+  document.getElementById('reloj').textContent='🕐 '+f+' (Colombia)';
+}
+tick();setInterval(tick,1000);
+
+// ── NAVEGACIÓN ──
+function ir(id,btn){
+  document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('activa'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('activa');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── PQRS VÍA WHATSAPP ──
+function enviarPQRS(){
+  const nombre=document.getElementById('pqrs-nombre').value.trim();
+  const tel=document.getElementById('pqrs-tel').value.trim();
+  const tipo=document.getElementById('pqrs-tipo').value;
+  const asunto=document.getElementById('pqrs-asunto').value.trim();
+  const desc=document.getElementById('pqrs-desc').value.trim();
+  if(!nombre||!tipo||!asunto||!desc){
+    alert('Por favor complete los campos obligatorios (*)');return;
+  }
+  const msg=`*PQRS - I.E. Divino Niño*\n\n*Tipo:* ${tipo}\n*Nombre:* ${nombre}\n*Teléfono:* ${tel||'No indicado'}\n*Asunto:* ${asunto}\n\n*Descripción:*\n${desc}\n\n_Enviado desde el portal web oficial_`;
+  const url='https://wa.me/57'+encodeURIComponent(msg);
+  window.open(url,'_blank');
+}
+</script>
+</body>
+</html>
